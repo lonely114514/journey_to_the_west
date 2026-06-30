@@ -1,0 +1,17 @@
+{
+  "scene": "temple",
+  "hp": 40,
+  "max_hp": 100,
+  "mp": 35,
+  "max_mp": 50,
+  "attack": 0,
+  "level": 1,
+  "exp": 50,
+  "position": [
+    738.0341000000009,
+    752.2677999999983
+  ],
+  "gold": 1,
+  "hp_potion": 0,
+  "mp_potion": 0
+}

@@ -1,0 +1,17 @@
+{
+  "scene": "village",
+  "hp": 60,
+  "max_hp": 120,
+  "mp": 30,
+  "max_mp": 60,
+  "attack": 20,
+  "level": 3,
+  "exp": 50,
+  "position": [
+    2767.9013,
+    609.9983000000002
+  ],
+  "gold": 6,
+  "hp_potion": 0,
+  "mp_potion": 0
+}

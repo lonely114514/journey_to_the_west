@@ -1,0 +1,1017 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+
+\geometry{left=2.8cm, right=2.8cm, top=3.5cm, bottom=3cm}
+\setstretch{1.4}
+
+% ===== 超链接 =====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    pdftitle={西游记 v3.0 需求分析文档},
+    pdfauthor={软件项目开发与实践课程小组},
+}
+
+% ===== 页眉页脚 =====
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\fancyhead[L]{\small 软件项目开发与实践——课程学习小组讨论记录}
+\fancyhead[R]{\small 第 \thepage 页}
+\fancyfoot[C]{\small \thepage}
+
+% ===== 章节标题 =====
+\titleformat{\section}
+  {\Large\bfseries}
+  {\thesection\quad}
+  {0pt}
+  {}
+  
+\titleformat{\subsection}
+  {\large\bfseries}
+  {\thesubsection\quad}
+  {0pt}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}
+  {\thesubsubsection\quad}
+  {0pt}
+  {}
+
+% ===== tcolorbox 样式（无彩色）=====
+\newtcolorbox{notebox}[1][]{
+    colback=gray!5!white,
+    colframe=black,
+    fonttitle=\bfseries,
+    title={#1},
+    arc=0mm,
+    boxrule=0.8pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+}
+
+\newtcolorbox{importantbox}[1][]{
+    colback=white,
+    colframe=black,
+    fonttitle=\bfseries,
+    title={#1},
+    arc=0mm,
+    boxrule=1.2pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+}
+
+% ===== 自定义命令 =====
+\newcommand{\featurecard}[4]{
+\begin{tcolorbox}[
+    colback=white,
+    colframe=black,
+    arc=0mm,
+    boxrule=0.6pt,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    boxsep=5pt,
+    before skip=8pt,
+    after skip=8pt
+]
+\noindent\textbf{#1 \quad #2} \hfill \textbf{#4}\\[6pt]
+\rule{\textwidth}{0.4pt}\\[4pt]
+#3
+\end{tcolorbox}
+}
+
+\begin{document}
+
+%=============================================================================
+% 封面
+%=============================================================================
+\thispagestyle{empty}
+
+\vspace*{1cm}
+
+\begin{center}
+    \rule{\textwidth}{1.5pt}\\[0.3cm]
+    {\LARGE\textbf{课程学习小组讨论记录}}\\[0.3cm]
+    \rule{\textwidth}{1.5pt}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    {\Large\textbf{【讨论主题】：项目需求分析及设计方案}}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+\begin{tabular}{rl}
+    \textbf{【课程名称】：} & 软件项目开发与实践 \\[12pt]
+    \textbf{【讨论日期】：} & 2026年6月28日 \\[12pt]
+    \textbf{【讨论时长】：} & 2小时 \\[12pt]
+    \textbf{【主持人】：}   & 组长 \\[12pt]
+    \textbf{【参与人员】：} & 全体组员 \\
+\end{tabular}
+\end{center}
+
+\vspace{3cm}
+
+\begin{center}
+    \rule{\textwidth}{0.8pt}\\[0.5cm]
+    {\large 西游记 v3.0 —— Python Pygame 2D RPG 游戏}\\[0.5cm]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\tableofcontents
+\newpage
+
+%=============================================================================
+% 项目背景与目标
+%=============================================================================
+\section{项目背景与目标}
+
+\subsection{【项目背景】}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item \textbf{项目起源}\\[4pt]
+    本项目以中国古典名著《西游记》为题材，开发一款 2D 角色扮演游戏（RPG）。玩家将扮演孙悟空，体验从长安城出发、途经雷音寺、与各类妖怪战斗的经典故事情节。
+    
+    \item \textbf{当前存在的问题}\\[4pt]
+    目前市场上以《西游记》为题材的游戏多为大型商业作品，开发成本高、周期长。本项目旨在使用 Python 和 Pygame 框架，以较低成本实现一款具备完整游戏循环的 2D RPG 原型，验证小型团队独立开发游戏的可行性。
+    
+    \item \textbf{真实使用场景}\\[4pt]
+    \begin{itemize}[leftmargin=2em, itemsep=2pt]
+        \item[$\bullet$] 作为软件工程课程的实践项目，锻炼团队协作和项目管理能力
+        \item[$\bullet$] 作为游戏开发入门学习的参考案例
+        \item[$\bullet$] 可作为后续扩展为完整游戏的基础框架
+    \end{itemize}
+\end{enumerate}
+
+\subsection{【项目目标】}
+
+\subsubsection{功能性目标}
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=4pt]
+    \item 实现完整的 2D 角色移动和场景探索系统
+    \item 实现 NPC 对话交互系统，支持多选项对话
+    \item 实现回合制/实时战斗系统，包含普通攻击、技能释放、药品使用
+    \item 实现场景切换和地图加载系统
+    \item 实现游戏存档与读档功能
+    \item 实现角色升级和属性成长系统
+    \item 实现商店购买系统（药品购买）
+\end{enumerate}
+
+\subsubsection{非功能性目标}
+\begin{enumerate}[label=\alph*., leftmargin=2em, itemsep=4pt]
+    \item \textbf{性能}：游戏运行帧率稳定在 60 FPS
+    \item \textbf{可用性}：操作简单直观，支持键盘和鼠标双操作模式
+    \item \textbf{可维护性}：代码结构清晰，模块化设计，便于后续扩展
+    \item \textbf{兼容性}：支持 Windows 操作系统运行
+\end{enumerate}
+
+%=============================================================================
+% 主要讨论内容
+%=============================================================================
+\section{主要讨论内容}
+
+\subsection{功能需求分析}
+
+\begin{notebox}[功能需求总览]
+以下功能需求基于项目代码实际实现情况编写，共包含 15 项功能需求，每项均包含详细说明、输入/输出、处理逻辑和验收标准。
+\end{notebox}
+
+\vspace{8pt}
+
+% --- FR-01 ---
+\featurecard{FR-01}{游戏启动与主菜单}{%
+\noindent\textbf{功能描述}：程序启动后显示主菜单界面，包含"开始游戏"、"继续游戏"、"退出游戏"三个按钮。\\[4pt]
+\textbf{输入}：鼠标点击或键盘选择。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 点击"开始游戏"：重置玩家属性（HP=100, MP=50, Lv=1），进入村庄场景
+    \item[$\rightarrow$] 点击"继续游戏"：从 savegame.json 读取存档数据，恢复玩家状态；若无存档则提示"没有找到存档！"
+    \item[$\rightarrow$] 点击"退出游戏"：关闭游戏窗口，退出程序
+\end{itemize}
+\textbf{验收标准}：三个按钮均可正常响应，鼠标悬停时有高亮效果，标题和副标题正确显示。
+}{高}
+
+% --- FR-02 ---
+\featurecard{FR-02}{角色移动控制}{%
+\noindent\textbf{功能描述}：玩家可通过键盘控制孙悟空在场景中自由移动。\\[4pt]
+\textbf{输入}：方向键（$\uparrow\downarrow\leftarrow\rightarrow$）或 WASD 键；Shift 键加速。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 基础移动速度为 6 像素/帧
+    \item[$\rightarrow$] 按住 Shift 键时速度提升至 1.5 倍
+    \item[$\rightarrow$] 斜向移动时速度乘以 0.7071（归一化），防止斜向速度过快
+    \item[$\rightarrow$] 移动前检测地图边界和墙壁碰撞，被阻挡时沿墙壁滑动
+    \item[$\rightarrow$] 根据移动方向切换角色朝向动画（下/左/上/右）
+\end{itemize}
+\textbf{验收标准}：角色可在场景内流畅移动，不会穿墙或走出地图，动画切换自然。
+}{高}
+
+% --- FR-03 ---
+\featurecard{FR-03}{场景系统}{%
+\noindent\textbf{功能描述}：游戏包含"长安城外"（village）和"雷音寺"（temple）两个场景，支持场景切换。\\[4pt]
+\textbf{输入}：按 P 键切换场景；NPC 对话选项触发切换。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 每个场景加载独立的 TMX 地图文件和背景图片
+    \item[$\rightarrow$] 场景切换时保留玩家数据（共享 Player 对象）
+    \item[$\rightarrow$] 切换时重置对话框状态，设置 0.5 秒切换冷却
+    \item[$\rightarrow$] 村庄场景中玩家速度为 3 像素/帧（模拟走动），雷音寺中为 3 像素/帧
+\end{itemize}
+\textbf{验收标准}：两个场景可自由切换，玩家数据不丢失，切换过渡流畅。
+}{高}
+
+% --- FR-04 ---
+\featurecard{FR-04}{NPC 对话系统}{%
+\noindent\textbf{功能描述}：玩家靠近 NPC 后按 E 键触发对话，支持普通对话和选项对话两种模式。\\[4pt]
+\textbf{输入}：E 键交互；回车/空格翻页；方向键选择选项。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 检测玩家与 NPC 距离 $<$ 100 像素时允许交互
+    \item[$\rightarrow$] 普通对话：显示 NPC 台词，按回车键翻页，全部显示后自动关闭
+    \item[$\rightarrow$] 选项对话：文字全部显示后显示选项列表，支持键盘上下选择或鼠标点击
+    \item[$\rightarrow$] 对话框显示半透明黑色背景，顶部显示说话者名字
+    \item[$\rightarrow$] 同一 NPC 冷却时间 1.0 秒，防止重复触发
+\end{itemize}
+\textbf{验收标准}：对话流畅，选项响应正确，不出现文字溢出，说话者名字正确显示。
+}{高}
+
+% --- FR-05 ---
+\featurecard{FR-05}{NPC 自动行走}{%
+\noindent\textbf{功能描述}：场景中的 NPC 会自动在限定区域内随机走动，增加场景生动感。\\[4pt]
+\textbf{输入}：无（自动行为）。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] NPC 在站立状态停留 1$\sim$3 秒（随机）
+    \item[$\rightarrow$] 随机选择一个方向行走 1$\sim$3 秒
+    \item[$\rightarrow$] 行走时播放对应方向的走路动画
+    \item[$\rightarrow$] 站立时播放站立动画
+    \item[$\rightarrow$] 到达地图边界或墙壁时停止并重新选择方向
+\end{itemize}
+\textbf{验收标准}：NPC 自然地在区域内走动，不会卡住或走出边界，动画流畅。
+}{中}
+
+% --- FR-06 ---
+\featurecard{FR-06}{战斗系统}{%
+\noindent\textbf{功能描述}：玩家在雷音寺场景接近敌人时自动触发实时战斗，支持移动、攻击、技能、药品等操作。\\[4pt]
+\textbf{输入}：WASD 移动；J 键攻击；K 键法术；R 键回血丹；Q 键回蓝丹；ESC 逃跑。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 玩家进入敌人 80 像素范围内自动触发战斗
+    \item[$\rightarrow$] 玩家攻击：基础伤害 20 + 角色攻击力，冷却 0.5 秒，攻击范围 96 像素
+    \item[$\rightarrow$] 法术攻击：基础伤害 50 + 角色攻击力，消耗 15 MP，冷却 3.0 秒，范围 160 像素
+    \item[$\rightarrow$] 敌人 AI：距离 $>$ 300 空闲；60$\sim$300 追踪玩家（速度 120）；$\leq$ 60 攻击玩家
+    \item[$\rightarrow$] 逃跑：按 ESC 立即结束战斗，返回场景
+\end{itemize}
+\textbf{验收标准}：战斗流畅，伤害计算正确，技能冷却正常，敌人 AI 行为合理。
+}{高}
+
+% --- FR-07 ---
+\featurecard{FR-07}{敌人类型与属性}{%
+\noindent\textbf{功能描述}：游戏包含普通牛魔王和 Boss 牛魔王两种敌人类型，属性差异显著。\\[4pt]
+\textbf{输入}：TMX 地图中"monster"对象层定义敌人位置和类型。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 普通敌人：HP=80, ATK=15, 击败获得 50 经验和 1 金币
+    \item[$\rightarrow$] Boss 敌人：HP=1000, ATK=50, 击败获得 450 经验和 10 金币
+    \item[$\rightarrow$] 敌人支持多种动画状态：idle / walk / run / attack / die / hurt
+    \item[$\rightarrow$] 敌人在非战斗时在中心点 100 像素范围内随机巡逻
+\end{itemize}
+\textbf{验收标准}：两种敌人属性正确，击败后奖励正确发放，动画状态切换正常。
+}{高}
+
+% --- FR-08 ---
+\featurecard{FR-08}{角色升级系统}{%
+\noindent\textbf{功能描述}：玩家通过击败敌人获得经验值，经验达到 150 时自动升级，属性提升。\\[4pt]
+\textbf{输入}：击败敌人获得经验。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 经验值累积至 $\geq$ 150 时触发升级
+    \item[$\rightarrow$] 升级后：等级+1，最大 HP = 100 + (等级-1) $\times$ 10
+    \item[$\rightarrow$] 最大 MP = 50 + (等级-1) $\times$ 5，攻击力 = 0 + (等级-1) $\times$ 10
+    \item[$\rightarrow$] 升级后 HP 和 MP 全满
+    \item[$\rightarrow$] 升级后经验值清零，可继续累积升级
+\end{itemize}
+\textbf{验收标准}：升级后属性正确提升，HP/MP 恢复满值，经验清零。
+}{高}
+
+% --- FR-09 ---
+\featurecard{FR-09}{药品系统}{%
+\noindent\textbf{功能描述}：玩家可使用回血丹和回蓝丹恢复 HP 和 MP，药品通过商店购买获得。\\[4pt]
+\textbf{输入}：战斗中 R 键使用回血丹，Q 键使用回蓝丹。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 回血丹：恢复 50 HP，不超过最大 HP
+    \item[$\rightarrow$] 回蓝丹：恢复 50 MP，不超过最大 MP
+    \item[$\rightarrow$] 使用时检查库存，库存为 0 时提示"没有 XXX 了！"
+    \item[$\rightarrow$] 每次使用消耗 1 个药品
+\end{itemize}
+\textbf{验收标准}：药品使用后 HP/MP 正确恢复，库存正确扣减，提示信息正确。
+}{高}
+
+% --- FR-10 ---
+\featurecard{FR-10}{商店购买系统}{%
+\noindent\textbf{功能描述}：玩家可在村庄中与特定 NPC 对话购买药品，消耗金币。\\[4pt]
+\textbf{输入}：与商人/神仙 NPC 对话，选择购买选项。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 商人（elder3）出售回血丹，价格 1 金币
+    \item[$\rightarrow$] 神仙出售回蓝丹，价格 1 金币
+    \item[$\rightarrow$] 购买前检查金币余额，不足时提示"金币不足！"
+    \item[$\rightarrow$] 购买后金币-1，对应药品+1
+    \item[$\rightarrow$] 购买成功后显示"购买了 XXX！"
+\end{itemize}
+\textbf{验收标准}：购买逻辑正确，余额不足时有提示，金币和药品数量正确更新。
+}{中}
+
+% --- FR-11 ---
+\featurecard{FR-11}{存档系统}{%
+\noindent\textbf{功能描述}：游戏支持手动保存和自动保存，可随时读取存档恢复游戏进度。\\[4pt]
+\textbf{输入}：暂停菜单选择"保存游戏"；退出游戏时自动保存。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 保存数据：场景名、HP/MP/攻击力/等级/经验值、坐标位置、金币、药品数量
+    \item[$\rightarrow$] 存储格式：JSON 文件（savegame.json），使用 UTF-8 编码
+    \item[$\rightarrow$] 读档时恢复所有属性和位置
+    \item[$\rightarrow$] 退出游戏时自动保存当前进度
+\end{itemize}
+\textbf{验收标准}：存档后读档，游戏状态完全恢复，包括位置和所有属性。
+}{高}
+
+% --- FR-12 ---
+\featurecard{FR-12}{暂停菜单}{%
+\noindent\textbf{功能描述}：游戏中按 ESC 键弹出暂停菜单，提供游戏管理功能。\\[4pt]
+\textbf{输入}：ESC 键；方向键选择；回车确认；鼠标点击。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 显示半透明遮罩覆盖当前画面
+    \item[$\rightarrow$] 四个选项：继续游戏、保存游戏、返回主菜单、退出游戏
+    \item[$\rightarrow$] 支持键盘上下选择和鼠标悬停高亮
+    \item[$\rightarrow$] 选择"保存游戏"：调用存档管理器保存进度
+    \item[$\rightarrow$] 选择"返回主菜单"：保存进度后返回主菜单
+    \item[$\rightarrow$] 选择"退出游戏"：关闭游戏
+\end{itemize}
+\textbf{验收标准}：暂停菜单响应正确，各选项功能正常，遮罩效果正确。
+}{高}
+
+% --- FR-13 ---
+\featurecard{FR-13}{HUD 信息显示}{%
+\noindent\textbf{功能描述}：游戏运行时在屏幕固定位置显示玩家状态、场景信息和操作提示。\\[4pt]
+\textbf{输入}：无（自动显示）。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 左上角显示：HP/MP/攻击力/等级
+    \item[$\rightarrow$] 左上角第二行：金币数量、回血丹数量、回蓝丹数量
+    \item[$\rightarrow$] 右上角显示：当前场景名称
+    \item[$\rightarrow$] 底部显示：操作提示（根据场景不同显示不同提示）
+    \item[$\rightarrow$] 所有信息背景为半透明黑色，提高可读性
+\end{itemize}
+\textbf{验收标准}：信息显示正确，不遮挡游戏画面关键区域，背景半透明效果正常。
+}{中}
+
+% --- FR-14 ---
+\featurecard{FR-14}{战斗 UI}{%
+\noindent\textbf{功能描述}：战斗场景中显示血条、法力条、冷却状态和操作提示。\\[4pt]
+\textbf{输入}：无（自动显示）。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 左上角显示玩家血条（绿色）和法力条（蓝色）
+    \item[$\rightarrow$] 右上角显示敌人血条（红色）
+    \item[$\rightarrow$] 血条上方显示角色名字
+    \item[$\rightarrow$] 显示攻击冷却和技能冷却状态（绿色=就绪，黄色=冷却中）
+    \item[$\rightarrow$] 右下角显示操作提示列表
+    \item[$\rightarrow$] 攻击/受击时播放魔法特效
+\end{itemize}
+\textbf{验收标准}：血条数值正确，冷却显示准确，特效播放正常。
+}{高}
+
+% --- FR-15 ---
+\featurecard{FR-15}{死亡与复活}{%
+\noindent\textbf{功能描述}：玩家在战斗中 HP 降为 0 时触发死亡流程，3 秒后自动复活回到村庄。\\[4pt]
+\textbf{输入}：战斗中被敌人击败。\\[4pt]
+\textbf{处理逻辑}：
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+    \item[$\rightarrow$] 玩家 HP $\leq$ 0 时显示"你被击败了！"
+    \item[$\rightarrow$] 显示死亡画面（失败背景图 + 半透明遮罩）
+    \item[$\rightarrow$] 显示倒计时进度条（3 秒）
+    \item[$\rightarrow$] 倒计时结束后：HP 恢复为最大值的一半，位置重置为村庄初始点（605, 1114）
+\end{itemize}
+\textbf{验收标准}：死亡流程完整，复活后状态正确，位置回到村庄。
+}{高}
+
+%-----------------------------------------------------------------------------
+\subsection{技术方案设计}
+%-----------------------------------------------------------------------------
+
+\vspace{-8pt}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{center}
+\begin{tabularx}{0.92\linewidth}{|l|l|X|}
+\hline
+\textbf{层级} & \textbf{技术选型} & \textbf{说明} \\
+\hline
+编程语言 & Python 3.x & 
+语法简洁易读，开发效率高；拥有丰富的游戏开发库（Pygame）；适合教学和原型开发。 \\
+\hline
+游戏框架 & Pygame 2.x & 
+Python 生态中最成熟的 2D 游戏库；提供窗口管理、图形渲染、音频播放、输入处理等完整功能；文档丰富，社区活跃。 \\
+\hline
+地图编辑 & Tiled + TMX 格式 & 
+Tiled 是免费开源的地图编辑器，支持对象层（标记 NPC 和敌人位置）、障碍物层（标记墙壁碰撞）；pytmx 库可直接在 Python 中加载 TMX 文件。 \\
+\hline
+数据存储 & JSON 文件 & 
+JSON 格式轻量、人可读、Python 内置 json 模块支持；适合存储少量存档数据；无需安装额外数据库。 \\
+\hline
+图片格式 & TGA + JPG + PNG & 
+TGA 格式支持 Alpha 透明通道，适合角色精灵图；JPG 用于背景大图（压缩率高）；PNG 用于 UI 元素。 \\
+\hline
+音频格式 & WAV + MP3 & 
+WAV 用于短音效（无压缩，加载快）；MP3 用于背景音乐（压缩率高，文件小）。 \\
+\hline
+字体渲染 & pygame.font & 
+Pygame 内置字体渲染模块，支持 TTF 字体文件，可渲染中文。使用"newfont.TTF"字体文件。 \\
+\hline
+\end{tabularx}
+\end{center}
+\renewcommand{\arraystretch}{1.4}
+
+%-----------------------------------------------------------------------------
+\subsection{核心业务流程}
+%-----------------------------------------------------------------------------
+
+\subsubsection{游戏启动流程}
+
+\begin{notebox}[游戏启动流程]
+\begin{verbatim}
+main.py 被运行
+  -> sys.path 插入项目根目录
+  -> 导入 Game 类
+  -> 创建 Game 对象
+     -> pygame.init() 初始化
+     -> 创建 800x600 窗口
+     -> 加载音效
+     -> 创建 UI 组件 (GameMenu, PauseMenu, DialogBox, HUD)
+     -> 创建 SceneManager (加载村庄和雷音寺场景)
+     -> 创建 SaveManager
+     -> 创建 BattleManager
+  -> game.run() 进入主循环
+     -> 显示主菜单
+\end{verbatim}
+\end{notebox}
+
+\subsubsection{场景探索流程}
+
+\begin{notebox}[场景探索流程]
+\begin{verbatim}
+玩家在场景中
+  -> 键盘输入 -> handle_input() 计算速度向量
+  -> move() 检测碰撞 -> 更新位置
+  -> update_camera() 摄像机平滑跟随
+  -> NPC.update() 自动行走 AI
+  -> 按 E 键 -> check_npc_interaction()
+     -> 检测距离 < 100 的 NPC
+     -> npc.interact() 获取对话
+     -> dialog_box.show() 显示对话
+  -> 按 P 键 -> change_scene() 切换场景
+\end{verbatim}
+\end{notebox}
+
+\subsubsection{战斗流程}
+
+\begin{importantbox}[战斗流程]
+\begin{verbatim}
+玩家接近敌人 (距离 < 80)
+  -> pending_battle = enemy
+  -> battle_manager.start_battle(enemy)
+     -> 设置初始位置
+     -> 重置冷却时间
+     -> 播放战斗音效
+  -> run_battle() 循环
+     -> 玩家 WASD 移动
+     -> J 键 -> player_attack()
+        -> 距离 <= 96: 造成 20+攻击力 伤害
+        -> 播放攻击特效
+        -> 敌人 HP <= 0 -> battle_result = "win"
+     -> K 键 -> player_skill()
+        -> 消耗 15 MP, 造成 50+攻击力 伤害
+     -> 敌人 AI -> enemy_attack()
+        -> 距离 <= 72: 造成 15/50 伤害
+        -> 玩家 HP <= 0 -> battle_result = "lose"
+  -> check_battle_result()
+     -> 胜利: 发放经验金币, end_battle("win")
+     -> 失败: 死亡画面 3 秒, end_battle("lose")
+     -> 逃跑: end_battle("flee")
+\end{verbatim}
+\end{importantbox}
+
+\subsubsection{存档流程}
+
+\begin{notebox}[存档流程]
+\begin{verbatim}
+save_game(scene_manager):
+  -> 收集数据: 场景名, HP, MP, ATK, Lv, Exp, 位置, 金币, 药品
+  -> 构建字典 -> json.dump() 写入 savegame.json
+
+load_game(scene_manager):
+  -> 检查文件存在 -> json.load() 读取
+  -> apply_save_data(): 切换场景, 恢复所有属性
+\end{verbatim}
+\end{notebox}
+
+%-----------------------------------------------------------------------------
+\subsection{主要难点}
+%-----------------------------------------------------------------------------
+
+\subsubsection{TGA 图片透明处理}
+
+\textbf{问题描述}\\
+TGA 格式图片的 Alpha 通道处理方式不统一，部分图片左上角像素的 Alpha 值为 255，直接使用 \texttt{convert\_alpha()} 会导致背景不透明，角色周围出现杂色边缘。
+
+\textbf{解决思路}\\
+代码中通过读取左上角像素 \texttt{(0,0)} 的颜色值，将其设为 colorkey 透明色，强制该颜色区域透明显示。具体实现位于 \texttt{npc\_base.py} 的 \texttt{\_load\_tga\_with\_transparency()} 方法中：
+
+\begin{verbatim}
+image = load_image(filepath)
+image = image.convert_alpha()
+r, g, b, a = image.get_at((0, 0))
+if a == 255:
+    image.set_colorkey((r, g, b))
+\end{verbatim}
+
+此方法对大多数图片有效，但对不同来源的素材可能需要逐个测试调整。
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{TMX 地图对象解析}
+
+\textbf{问题描述}\\
+TMX 地图中包含多种对象类型（elder1-4、god、cattle、boss），每种类型的精灵图目录、帧数、行为模式均不同，需要在加载时进行分支处理。
+
+\textbf{解决思路}\\
+在 \texttt{scene\_base.py} 的 \texttt{load\_objects\_from\_tmx()} 方法中，按对象的 name 字段进行分支判断：
+
+\begin{itemize}[leftmargin=2em, itemsep=3pt]
+    \item[$\bullet$] \texttt{name.startswith("elder")} $\rightarrow$ 创建 Elder 实例，传入 elder\_type 参数
+    \item[$\bullet$] \texttt{name == "god"} $\rightarrow$ 创建 God 实例，设置 120 像素巡逻范围
+    \item[$\bullet$] \texttt{obj\_group.name == "monster"} $\rightarrow$ 创建 CattleDemon 实例，根据 type 属性判断是否为 Boss
+\end{itemize}
+
+每种类型创建后需配置各自的 \texttt{map\_bounds}、\texttt{walk\_speed}、\texttt{walls} 等参数。
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{牛魔王状态机设计}
+
+\textbf{问题描述}\\
+牛魔王同时存在 idle、walk、run、attack、die、hurt、battle\_idle 等 7 种状态，每种状态又有 4 个方向的动画帧，状态间转换逻辑复杂。
+
+\textbf{解决思路}\\
+采用嵌套字典结构存储动画帧：
+
+\begin{verbatim}
+sprites = {
+    "idle":    {"down": [...], "left": [...], "up": [...], "right": [...]},
+    "walk":    {"down": [...], "left": [...], "up": [...], "right": [...]},
+    "attack":  {"down": [...], "left": [...], "up": [...], "right": [...]},
+    "die":     {"down": [...], "left": [...], "up": [...], "right": [...]},
+    ...
+}
+\end{verbatim}
+
+在 \texttt{\_update\_state()} 中按优先级判断当前应播放的状态：
+
+\begin{enumerate}[leftmargin=2em, itemsep=2pt]
+    \item 优先级 1：死亡动画（is\_dying 为 True）
+    \item 优先级 2：受伤动画（is\_hurt 为 True，持续 0.5 秒）
+    \item 优先级 3：攻击动画（is\_attacking 为 True）
+    \item 优先级 4：根据 in\_battle 和 battle\_state 选择 normal/battle\_idle/run
+\end{enumerate}
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{实时战斗碰撞检测}
+
+\textbf{问题描述}\\
+战斗中玩家和敌人同时移动，需要每帧检测攻击范围内的碰撞，且攻击有冷却时间限制，多个计时器需同步管理。
+
+\textbf{解决思路}\\
+每帧通过欧几里得距离公式计算两者间距：
+
+\[
+\text{distance} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+\]
+
+当 distance 小于攻击范围阈值时判定为可攻击。战斗中存在三个独立冷却计时器：
+
+\begin{itemize}[leftmargin=2em, itemsep=3pt]
+    \item[$\bullet$] \texttt{player\_attack\_cooldown}：普通攻击冷却，0.5 秒
+    \item[$\bullet$] \texttt{skill\_cooldown}：法术技能冷却，3.0 秒
+    \item[$\bullet$] \texttt{enemy\_attack\_cooldown}：敌人攻击冷却，1.0 秒
+\end{itemize}
+
+所有冷却在 \texttt{update\_cooldowns()} 中统一递减，各攻击方法中独立检查。
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{精灵图格式不统一}
+
+\textbf{问题描述}\\
+不同 NPC 的精灵图文件命名规则差异较大，无法使用统一的加载逻辑：
+
+\begin{itemize}[leftmargin=2em, itemsep=3pt]
+    \item[$\bullet$] 玩家（孙悟空）：\texttt{00000.tga} 四位编号，前两位表示方向（00=下，01=左...）
+    \item[$\bullet$] 神仙：\texttt{1703-xxx-00000.tga} 五段式命名，需解析第三段末尾两位
+    \item[$\bullet$] 牛魔王：按动作分文件夹存放（look/fight/die/run/walk1/station）
+\end{itemize}
+
+\textbf{解决思路}\\
+为每种 NPC 类型编写专用的加载函数，各自实现对应的文件名解析逻辑：
+
+\begin{itemize}[leftmargin=2em, itemsep=3pt]
+    \item[$\bullet$] \texttt{\_load\_elder\_sprites()}：按前缀匹配 + 目录扫描
+    \item[$\bullet$] \texttt{\_load\_god\_sprites()}：分割文件名取方向编码
+    \item[$\bullet$] \texttt{\_load\_cattle\_sprites()}：遍历 6 个子目录分别加载
+\end{itemize}
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{跨场景 Player 共享}
+
+\textbf{问题描述}\\
+切换场景时需要保留玩家的 HP、MP、等级、金币等全部属性，但每个场景的 \texttt{enter()} 方法会重新初始化环境，容易导致玩家对象被重复创建而丢失数据。
+
+\textbf{解决思路}\\
+在 \texttt{SceneManager} 中维护 \texttt{shared\_player} 全局引用：
+
+\begin{verbatim}
+class SceneManager:
+    def __init__(self):
+        self.shared_player = None
+
+    def change_scene(self, scene_name):
+        if self.shared_player is None:
+            self.shared_player = Player(0, 0)
+        self.current_scene.enter(self.shared_player)
+\end{verbatim}
+
+切换场景时将同一 Player 对象传递给新场景，新场景的 \texttt{\_setup\_player()} 方法仅更新位置，不重新创建对象。
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{存档浮点坐标精度}
+
+\textbf{问题描述}\\
+玩家位置使用 \texttt{pygame.math.Vector2} 浮点数存储，JSON 序列化后产生大量小数位（如 3115.2709999999856），读档时可能产生精度偏差。
+
+\textbf{解决思路}\\
+存档时直接保存 \texttt{[x, y]} 浮点数组：
+
+\begin{verbatim}
+"position": [player.position.x, player.position.y]
+\end{verbatim}
+
+读档时用 \texttt{Vector2(pos[0], pos[1])} 还原。由于偏差在亚像素级别（小于 1 像素），对游戏视觉效果和碰撞检测的影响可忽略不计。
+
+\vspace{6pt}
+\hrule
+\vspace{6pt}
+
+\subsubsection{战斗多冷却同步}
+
+\textbf{问题描述}\\
+战斗系统中同时存在三个独立的冷却计时器，分别控制玩家普通攻击、法术技能和敌人攻击的频率，需确保同步更新且互不干扰。
+
+\textbf{解决思路}\\
+采用统一的 delta time 机制管理所有冷却：
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt]
+    \item 每帧计算 dt（上一帧到当前帧的时间间隔，单位秒）
+    \item 在 \texttt{update\_cooldowns(dt)} 中对所有冷却计时器执行 \texttt{cooldown -= dt}
+    \item 各攻击方法中检查对应冷却是否 $\leq$ 0，归零后才允许执行并重置冷却值
+    \item 技能冷却还需额外管理 \texttt{skill\_active} 状态和 \texttt{skill\_timer} 特效持续时间
+\end{enumerate}
+
+%=============================================================================
+% 系统架构设计
+%=============================================================================
+\section{系统架构设计}
+
+\subsection{模块划分}
+
+\vspace{-8pt}
+
+\begin{longtable}{|l|l|}
+\hline
+\textbf{目录} & \textbf{说明} \\
+\hline
+\endfirsthead
+\hline
+\textbf{目录} & \textbf{说明} \\
+\hline
+\endhead
+\hline
+\multicolumn{2}{r}{\textit{续下页}} \\
+\endfoot
+\hline
+\endlastfoot
+main.py & 程序入口 \\
+\hline
+config/ & 配置层：paths.py（路径）、colors.py（颜色）、game\_config.py（参数） \\
+\hline
+core/ & 核心逻辑层：game.py（Game 类）、battle.py（战斗）、save\_manager.py（存档） \\
+\hline
+entities/ & 实体层：npc\_base.py（NPC 基类）、player.py（玩家）、elder.py（长老）、god.py（神仙）、cattle\_demon.py（牛魔王） \\
+\hline
+scenes/ & 场景层：scene\_base.py（场景基类）、scene\_manager.py（场景管理）、village\_scene.py（村庄）、temple\_scene.py（雷音寺） \\
+\hline
+ui/ & 界面层：game\_menu.py（主菜单）、pause\_menu.py（暂停菜单）、dialog.py（对话框）、battle\_ui.py（战斗界面）、hud.py（状态显示）、button.py（按钮） \\
+\hline
+utils/ & 工具层：image\_loader.py（图片）、sound\_loader.py（音效）、font\_loader.py（字体）、draw\_helpers.py（绘图辅助） \\
+\hline
+resource/ & 资源层：img/（图片）、tmx/（地图）、sound/（音效）、font/（字体） \\
+\hline
+\end{longtable}
+
+\subsection{数据流图}
+
+\begin{notebox}[数据流向说明]
+\begin{verbatim}
+[键盘/鼠标输入]
+       |
+       v
+[Game.run() 主循环]
+       |
+       +---> [BattleManager.run_battle()]  (战斗状态)
+       |           |
+       |           v
+       |     [BattleUI 绘制战斗画面]
+       |
+       +---> [Scene.handle_event()]        (探索状态)
+       |           |
+       |           v
+       |     [Player.move() + NPC.update()]
+       |           |
+       |           v
+       |     [Scene.draw() 绘制场景]
+       |
+       +---> [GameMenu.handle_event()]     (菜单状态)
+                   |
+                   v
+             [GameMenu.draw() 绘制菜单]
+       |
+       v
+[pygame.display.flip() 刷新屏幕]
+\end{verbatim}
+\end{notebox}
+
+%=============================================================================
+% 开发计划
+%=============================================================================
+\section{开发计划}
+
+\vspace{-8pt}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{center}
+\begin{tabularx}{0.92\linewidth}{|l|l|X|l|l|}
+\hline
+\textbf{阶段} & \textbf{任务} & \textbf{内容} & \textbf{周期} & \textbf{负责人} \\
+\hline
+1 & 需求分析与设计 & 
+完成需求分析文档、系统架构设计、数据结构设计（JSON 结构） & 1 周 & 全组 \\
+\hline
+2 & 基础框架搭建 & 
+搭建项目结构、配置系统、Pygame 窗口、主循环框架 & 1 周 & 开发组 \\
+\hline
+3 & 场景与地图系统 & 
+TMX 地图加载、摄像机系统、场景切换、碰撞检测 & 1 周 & 开发组 \\
+\hline
+4 & 角色与 NPC 系统 & 
+玩家控制、精灵图加载、NPC 自动行走、对话系统 & 1.5 周 & 开发组 \\
+\hline
+5 & 战斗系统 & 
+战斗管理器、敌人 AI、攻击/技能/药品、死亡复活 & 1.5 周 & 开发组 \\
+\hline
+6 & UI 与存档系统 & 
+主菜单、暂停菜单、HUD、存档读写 & 1 周 & 开发组 \\
+\hline
+7 & 测试与优化 & 
+功能测试、性能优化、Bug 修复、平衡性调整 & 1 周 & 全组 \\
+\hline
+\end{tabularx}
+\end{center}
+\renewcommand{\arraystretch}{1.4}
+
+%=============================================================================
+% 风险评估
+%=============================================================================
+\section{风险评估}
+
+\vspace{-8pt}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{center}
+\begin{tabularx}{0.92\linewidth}{|l|l|l|X|}
+\hline
+\textbf{风险} & \textbf{影响} & \textbf{概率} & \textbf{应对措施} \\
+\hline
+精灵图资源不足 & 
+角色动画不完整，影响游戏体验 & 中 & 使用简单占位图，后续替换美术资源 \\
+\hline
+Pygame 性能瓶颈 & 
+大量精灵图导致帧率下降 & 低 & 使用精灵缓存、减少不必要的重绘 \\
+\hline
+碰撞检测 Bug & 
+角色卡墙或穿透 & 中 & 详细的边界测试，分轴检测 \\
+\hline
+存档数据丢失 & 
+玩家进度丢失 & 低 & 使用 JSON 格式，存档前备份 \\
+\hline
+团队协作冲突 & 
+代码合并困难 & 中 & 使用 Git 版本控制，明确模块分工 \\
+\hline
+\end{tabularx}
+\end{center}
+\renewcommand{\arraystretch}{1.4}
+
+%=============================================================================
+% 附录
+%=============================================================================
+\section{附录}
+
+\subsection{附录 A：项目文件清单}
+
+\vspace{-8pt}
+
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|l|r|l|}
+\hline
+\textbf{文件路径} & \textbf{行数} & \textbf{说明} \\
+\hline
+\endfirsthead
+\hline
+\textbf{文件路径} & \textbf{行数} & \textbf{说明} \\
+\hline
+\endhead
+\hline
+\multicolumn{3}{r}{\textit{续下页}} \\
+\endfoot
+\hline
+\endlastfoot
+main.py & 14 & 程序入口 \\
+\hline
+savegame.json & 17 & 存档数据 \\
+\hline
+config/\_\_init\_\_.py & 11 & 配置模块导出 \\
+\hline
+config/paths.py & 9 & 路径配置 \\
+\hline
+config/colors.py & 8 & 颜色定义 \\
+\hline
+config/game\_config.py & 61 & 游戏参数 \\
+\hline
+core/\_\_init\_\_.py & 3 & 核心模块导出 \\
+\hline
+core/game.py & 197 & 游戏主类 \\
+\hline
+core/battle.py & 404 & 战斗系统 \\
+\hline
+core/save\_manager.py & 70 & 存档管理 \\
+\hline
+entities/\_\_init\_\_.py & 5 & 实体模块导出 \\
+\hline
+entities/npc\_base.py & 416 & NPC 基类 \\
+\hline
+entities/player.py & 210 & 玩家类 \\
+\hline
+entities/elder.py & 65 & 长老 NPC \\
+\hline
+entities/god.py & 38 & 神仙 NPC \\
+\hline
+entities/cattle\_demon.py & 228 & 牛魔王 \\
+\hline
+scenes/\_\_init\_\_.py & 4 & 场景模块导出 \\
+\hline
+scenes/scene\_base.py & 126 & 场景基类 \\
+\hline
+scenes/scene\_manager.py & 41 & 场景管理器 \\
+\hline
+scenes/village\_scene.py & 111 & 村庄场景 \\
+\hline
+scenes/temple\_scene.py & 132 & 雷音寺场景 \\
+\hline
+ui/\_\_init\_\_.py & 6 & UI 模块导出 \\
+\hline
+ui/game\_menu.py & 67 & 主菜单 \\
+\hline
+ui/pause\_menu.py & 86 & 暂停菜单 \\
+\hline
+ui/dialog.py & 210 & 对话框 \\
+\hline
+ui/battle\_ui.py & 313 & 战斗界面 \\
+\hline
+ui/hud.py & 64 & 信息显示 \\
+\hline
+ui/button.py & 35 & 按钮组件 \\
+\hline
+utils/\_\_init\_\_.py & 4 & 工具模块导出 \\
+\hline
+utils/image\_loader.py & 82 & 图片加载 \\
+\hline
+utils/sound\_loader.py & 11 & 音效加载 \\
+\hline
+utils/font\_loader.py & 11 & 字体加载 \\
+\hline
+utils/draw\_helpers.py & 24 & 绘图辅助 \\
+\hline
+\end{longtable}
+\renewcommand{\arraystretch}{1.4}
+
+\subsection{附录 B：操作按键对照表}
+
+\vspace{-8pt}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{center}
+\begin{tabularx}{0.88\linewidth}{|l|l|X|}
+\hline
+\textbf{场景} & \textbf{按键} & \textbf{功能} \\
+\hline
+\multirow{4}{*}{场景探索} & 方向键/WASD & 移动角色 \\
+\cline{2-3}
+ & E & 与 NPC 对话 \\
+\cline{2-3}
+ & P & 切换场景 \\
+\cline{2-3}
+ & ESC & 暂停菜单 \\
+\hline
+\multirow{6}{*}{战斗} & WASD & 移动（躲避/接近） \\
+\cline{2-3}
+ & J & 普通攻击 \\
+\cline{2-3}
+ & K & 法术攻击（消耗 MP） \\
+\cline{2-3}
+ & R & 使用回血丹 \\
+\cline{2-3}
+ & Q & 使用回蓝丹 \\
+\cline{2-3}
+ & ESC & 逃跑 \\
+\hline
+\multirow{2}{*}{对话框} & 回车/空格 & 翻页/确认 \\
+\cline{2-3}
+ & 上下方向键 & 选择选项 \\
+\hline
+\multirow{2}{*}{暂停菜单} & 上下方向键 & 选择菜单项 \\
+\cline{2-3}
+ & 回车 & 确认选择 \\
+\hline
+\end{tabularx}
+\end{center}
+\renewcommand{\arraystretch}{1.4}
+
+\vspace{2cm}
+
+\begin{center}
+\rule{0.5\textwidth}{0.8pt}\\[6pt]
+{\large\textbf{—— 文档结束 ——}}\\[6pt]
+\rule{0.5\textwidth}{0.8pt}
+\end{center}
+
+\end{document}
